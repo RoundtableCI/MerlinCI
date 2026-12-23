@@ -1,0 +1,9 @@
+# Keep secrets and unrelated folders out of the image build.
+.env
+.env.*
+.git
+.claude
+web
+docs
+deploy
+**/node_modules
