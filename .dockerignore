@@ -1,9 +1,11 @@
-# Keep secrets and unrelated folders out of the image build.
+# Keep secrets, build output and unrelated folders out of image builds.
+# web/ stays in: web/Dockerfile builds the site from the repository root.
 .env
 .env.*
 .git
 .claude
-web
+web/dist
+web/.vite
 docs
 deploy
 **/node_modules
