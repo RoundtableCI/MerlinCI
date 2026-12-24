@@ -19,18 +19,19 @@ metadata:
 spec:
   provider: openrouter
   currency: USD
-  default: nvidia/nemotron-3-ultra-550b-a55b:free
+  # Gemma since 24 Dec 2026: the free Nemotron model stopped answering (status 404).
+  default: google/gemma-4-31b-it:free
   # Brand Guardian is meant to review with a different model from the one that does the work.
-  # PLACEHOLDER since 25 Nov 2026: it uses the same model, because the free Gemma models were
-  # rate-limited at Google (status 429). Switch back to google/gemma-4-31b-it:free, here and
-  # in configs/roles/logical/content-writer.yaml, when it answers again.
-  evaluatorModel: nvidia/nemotron-3-ultra-550b-a55b:free
+  # PLACEHOLDER since 25 Nov 2026: it uses the same model, because neither free model
+  # answers reliably (Gemma is often rate-limited at Google, status 429). Give it a different one from the writer
+  # (configs/roles/logical/content-writer.yaml) when both answer, or with paid models.
+  evaluatorModel: google/gemma-4-31b-it:free
   models:
-    # Research, ranking and analysis. Free; nominal price for the caps only.
+    # Not used since 24 Dec 2026 (status 404); kept to switch back. Nominal price.
     - id: nvidia/nemotron-3-ultra-550b-a55b:free
       inputPerMillionTokens: "0.10"
       outputPerMillionTokens: "0.50"
-    # Writing and review. Free; nominal price for the caps only.
+    # All work. Free; nominal price for the caps only.
     - id: google/gemma-4-31b-it:free
       inputPerMillionTokens: "0.10"
       outputPerMillionTokens: "0.50"
