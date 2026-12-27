@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "merlinci": {
+      "command": "go",
+      "args": ["run", "./cmd/merlin-mcp"],
+      "env": {
+        "MERLIN_API_URL": "${MERLIN_API_URL:-http://localhost:8080}",
+        "MERLIN_API_TOKEN": "${MERLIN_API_TOKEN:-}"
+      }
+    }
+  }
+}
