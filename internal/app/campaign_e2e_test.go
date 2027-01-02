@@ -14,8 +14,8 @@ import (
 func say(text string) provider.Message { return provider.Message{Content: text} }
 
 const (
-	guardianPass = `{"pass": true, "problems": []}`
-	guardianFail = `{"pass": false, "problems": ["\"the only tool you need\" is a superiority claim; remove it."]}`
+	guardianPass = `{"productStatements": [], "pass": true, "problems": []}`
+	guardianFail = `{"productStatements": [], "pass": false, "problems": ["\"the only tool you need\" is a superiority claim; remove it."]}`
 )
 
 // untilCampaign polls a campaign until it stops running.

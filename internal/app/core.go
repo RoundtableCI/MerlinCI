@@ -157,7 +157,7 @@ func Open(ctx context.Context, env Env, opts Options) (*Core, error) {
 		Policy:  policy.New(cfg.Policy.Spec, st.Counter(nil)),
 		Evaluators: map[string]evaluator.Evaluator{
 			"evidence":       eval.Evidence{},
-			"brand-guardian": brandguardian.Guardian{Gateway: gw, Model: cfg.Models.Spec.EvaluatorModel},
+			"brand-guardian": brandguardian.Guardian{Gateway: gw, Model: cfg.Models.Spec.EvaluatorModel, Pages: fetcher},
 		},
 		Artifacts:   &artifacts.Store{Blobs: blobs, Index: st.Artifacts()},
 		Checkpoints: st.Checkpoints(),
